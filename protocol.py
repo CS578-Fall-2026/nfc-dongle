@@ -7,9 +7,10 @@ from protocol_const import (
     INSTRUCTION_UNLOCK,
     PROTOCOL_HEADER_LENGTH,
     PROTOCOL_VERSION,
+    PROTOCOL_VERSION_V1,
 )
 
-import protocol_v1
+from protocol_v1 import decode_request as decode_request_v1
 
 
 def decode_request(payload):
@@ -21,8 +22,8 @@ def decode_request(payload):
     if len(payload) < PROTOCOL_HEADER_LENGTH:
         raise ValueError("Missing version or instruction")
 
-    if payload[0] == protocol_v1.PROTOCOL_VERSION:
-        return protocol_v1.decode_request(payload)
+    if payload[0] == PROTOCOL_VERSION_V1:
+        return decode_request_v1(payload)
 
     version, instruction = payload[:PROTOCOL_HEADER_LENGTH]
     if version != PROTOCOL_VERSION:

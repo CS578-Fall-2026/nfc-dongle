@@ -7,10 +7,9 @@ import hmac
 from protocol_const import (
     INSTRUCTION_LOCK,
     INSTRUCTION_MESSAGE,
-    INSTRUCTION_UNLOCK
+    INSTRUCTION_UNLOCK,
+    PROTOCOL_VERSION_V1
 )
-
-PROTOCOL_VERSION = 0x01
 
 # demo keys for testing, very secure keys, very secure storage
 ENCRYPTION_KEY = b"rent-a-girlfriend_=_peak_fiction"

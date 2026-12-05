@@ -1,5 +1,3 @@
-import time
-
 import board
 import busio
 import usb_hid
@@ -7,9 +5,21 @@ from adafruit_hid.keyboard import Keyboard
 from adafruit_hid.keyboard_layout_us import KeyboardLayoutUS
 from adafruit_pn532.i2c import PN532_I2C
 
-from phone_nfc import read_phone_payload, wait_for_phone, wait_for_phone_removed
-from protocol import INSTRUCTION_UNLOCK, decode_request
+from phone_nfc import NoPhoneRequest, read_phone_payload, wait_for_phone, wait_for_phone_removed
+from protocol import decode_request
+from protocol_const import INSTRUCTION_LOCK, INSTRUCTION_MESSAGE, INSTRUCTION_UNLOCK, PROTOCOL_VERSION, PROTOCOL_VERSION_V1
 
+
+INSTRUCTION_NAMES = {
+    INSTRUCTION_MESSAGE: "type message",
+    INSTRUCTION_UNLOCK: "unlock vehicle",
+    INSTRUCTION_LOCK: "lock vehicle",
+}
+
+PROTOCOL_NAMES = {
+    PROTOCOL_VERSION: "plain",
+    PROTOCOL_VERSION_V1: "super duper secure",
+}
 
 def type_message(message):
     """
@@ -31,19 +41,23 @@ def main():
     pn532 = PN532_I2C(i2c)
     pn532.SAM_configuration()
 
+    print("Dongle ready to receive phone commands.")
+    
     while True:
-        print("Dongle ready to receive phone commands.")
-
         phone_uid = wait_for_phone(pn532)
-        print("Phone detected:", ":".join("%02X" % byte for byte in phone_uid))
-        
-        # i'm not sure why we need this sleep but this was what my teammate included
-        # i guess to make the user hold the phone still for a bit?
-        time.sleep(0.5)
 
         try:
             payload = read_phone_payload(pn532)
+
+            # log the phone's uid
+            print("Phone request received:", ":".join("%02X" % byte for byte in phone_uid))
             instruction, message = decode_request(payload)
+
+            # log the protocol and instruction
+            protocol_name = PROTOCOL_NAMES[payload[0]]
+            instruction_name = INSTRUCTION_NAMES[instruction]
+            print("protocol: %s, instruction: %s" % (protocol_name, instruction_name))
+
             if message is not None:
                 # types keystrokes to the computer's focused text field
                 # assuming that the computer has a text field focused of course.
@@ -54,11 +68,12 @@ def main():
                 print("TODO: unlock vehicle.")
             else:
                 print("TODO: lock vehicle.")
+
+        except NoPhoneRequest:
+            pass
         except (ValueError, RuntimeError, OSError) as error:
             print("Could not process phone request:", error)
 
-        # debounce so we don't keep typing the same message.
-        print("Awaitng phone to be Removed.")
         wait_for_phone_removed(pn532)
 
 

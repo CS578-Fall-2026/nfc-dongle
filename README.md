@@ -35,15 +35,17 @@ Enable I2C mode on PN532, which for the little red one I have is 1 ON and switch
 
 ## Installation
 
-### Installing CircuitPython
+### Installing CircuitPython on the Pico
 
-1. Download the CircuitPython `.uf2` for the Pico 2 W from https://circuitpython.org/board/raspberry_pi_pico2_w/.
+1. Download the CircuitPython `.uf2` for the Pico 2 W from https://circuitpython.org/board/raspberry_pi_pico2_w/. Ensure that you use the **11.0 beta** which contains the `hmac` library that this program needs.
 2. Hold BOOTSEL and plug the Pico in. A drive named RP2350 should appear.
 3. Copy the `.uf2` onto that drive. The drive should eventually remount as CIRCUITPY.
 
-### Copying the program
+### Loading the program onto the Pico
 
-Copy `code.py`, `phone_nfc.py`, `protocol.py`, and the `lib` folder to the root of CIRCUITPY. The `lib` folder contains the Adafruit HID, PN532, and BusDevice libraries.
+Copy `code.py`, `phone_nfc.py`, `protocol.py`, `protocol_v1.py`, `protocol_const.py` and the `lib` folder to the root of CIRCUITPY. Once completed, re-plug the Pico into the computer. The program should then start.
+
+To view the console log for the Pico, you can install the Python command line tool `mpremote`, then run the command `mpremote repl`. You can alternatively start the program by using `Ctrl-C` then `Ctrl-D` in the shell that `mpremote repl` creates.
 
 ## Usage
 
