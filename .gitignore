@@ -1,4 +1,15 @@
-venv/
+# development artifacts
 Artifacts/
 Tools/
-.circuitpython-build-venv/
+
+# python virtual environment
+__pycache__/
+venv/
+
+# android project
+android/.gradle/
+android/build/
+android/app/build/
+android/local.properties
+android/*.iml
+android/.idea/
