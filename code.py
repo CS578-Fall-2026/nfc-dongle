@@ -8,7 +8,7 @@ from adafruit_pn532.i2c import PN532_I2C
 from phone_nfc import NoPhoneRequest, read_phone_payload, wait_for_phone, wait_for_phone_removed
 from protocol import decode_request
 from protocol_const import INSTRUCTION_LOCK, INSTRUCTION_MESSAGE, INSTRUCTION_UNLOCK, PROTOCOL_VERSION, PROTOCOL_VERSION_V1
-
+from car_initializer import control_vehicle
 
 INSTRUCTION_NAMES = {
     INSTRUCTION_MESSAGE: "type message",
@@ -37,7 +37,7 @@ def main():
     # connect Pico gp5 slot to the pn532 clock pin (SCL) and gp4 slot to its data pin (SDA).
     # which are what the pn532 should be physically connected to so we can get the pn532's
     # clock (on gp5) and data (on gp4) signals.
-    i2c = busio.I2C(board.GP5, board.GP4)
+    i2c = board.I2C0() if hasattr(board, "I2C0") else busio.I2C(board.GP5, board.GP4)
     pn532 = PN532_I2C(i2c)
     pn532.SAM_configuration()
 
@@ -64,14 +64,14 @@ def main():
                 # android app will need to translate the \n to a newline byte
                 # in which the library we use will automatically type for smashing enter
                 type_message(message)
-            elif instruction == INSTRUCTION_UNLOCK:
-                print("TODO: unlock vehicle.")
             else:
-                print("TODO: lock vehicle.")
+                # zephyr firmware should in theory allow us to use the BLE
+                # on the Pico 2 W. the standard circuitpython firmware does not.
+                control_vehicle(instruction)
 
         except NoPhoneRequest:
             pass
-        except (ValueError, RuntimeError, OSError) as error:
+        except (ImportError, ValueError, RuntimeError, OSError) as error:
             print("Could not process phone request:", error)
 
         wait_for_phone_removed(pn532)
