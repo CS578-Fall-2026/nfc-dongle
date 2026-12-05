@@ -30,8 +30,7 @@ SUCCESS = bytes([
 # counts the PN532 exchange status byte and uses a smaller buffer.
 PN532_RESPONSE_LENGTH = 253
 
-# -2 for the status bytes, -2 for the version and instruction bytes
-# code.py subtracts the version and instruction bytes after this step.
+# -2 for the status bytes
 MAX_APDU_PAYLOAD_BYTES = (
     PN532_RESPONSE_LENGTH
     - 1  # pn532 driver status byte

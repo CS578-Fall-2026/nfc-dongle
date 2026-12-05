@@ -7,19 +7,15 @@ from adafruit_hid.keyboard import Keyboard
 from adafruit_hid.keyboard_layout_us import KeyboardLayoutUS
 from adafruit_pn532.i2c import PN532_I2C
 
-from phone_nfc import (
-    MAX_APDU_PAYLOAD_BYTES,
-    read_phone_payload,
-    wait_for_phone,
-    wait_for_phone_removed,
-)
-from protocol import INSTRUCTION_UNLOCK, PROTOCOL_HEADER_LENGTH, decode_request
-
-# remove version and instruction bytes from the APDU payload.
-MAX_MESSAGE_BYTES = MAX_APDU_PAYLOAD_BYTES - PROTOCOL_HEADER_LENGTH
+from phone_nfc import read_phone_payload, wait_for_phone, wait_for_phone_removed
+from protocol import INSTRUCTION_UNLOCK, decode_request
 
 
 def type_message(message):
+    """
+    Types the message into the computer's focused text field.
+    Expected input is a UTF-8 encoded string.
+    """
     print("Typing message...")
     keyboard = Keyboard(usb_hid.devices)
     layout = KeyboardLayoutUS(keyboard)
@@ -47,7 +43,7 @@ def main():
 
         try:
             payload = read_phone_payload(pn532)
-            instruction, message = decode_request(payload, MAX_MESSAGE_BYTES)
+            instruction, message = decode_request(payload)
             if message is not None:
                 # types keystrokes to the computer's focused text field
                 # assuming that the computer has a text field focused of course.
