@@ -1,6 +1,17 @@
 # NFC dongle
 
-CircuitPython on a Raspberry Pi Pico 2 W. It reads requests from an Android NFC app and types messages as a USB keyboard.
+> "My laptop keyboard is fried. I can't type my LUKS password anymore. What am I to do?"
+> ~~"Build Bluetooth into your initramfs"~~ *NO! Why would I want to do that?!*
+> "Obviously, the solution is something that can type my password like a keyboard; for example: a keyboard."
+> "But... why do I have to type my complex password myself?"
+
+Enter: the NFC dongle. A Raspberri Pi Pico 2 W + CircuitPython + PN532 and you've now got a little dongle to transfer passwords (or really any string) directly from your phone to your computer with NFC - as long as you've got a free USB port.
+
+**Killer feature:** the Pico types the password as if it were a *proper* USB keyboard! Thus, if you can plug in a USB keyboard, you can plug in the Pico. So it works on LUKS right out of the box by virtue of, well, being able to use a USB keyboard! :)
+
+The current setup in this project expects you to pass messages using a proprietary protocol that our hacked up Android app can speak. You can find both in this repository.
+
+Semester project for CS 578 Wireless Networks.
 
 ## Parts
 
@@ -18,22 +29,28 @@ CircuitPython on a Raspberry Pi Pico 2 W. It reads requests from an Android NFC 
 | GP4 | 6 | SDA |
 | GP5 | 7 | SCL |
 
-The labels are printed on the underside of the Pico. Hold the Pico with the USB connector at the top and the chip side up. The left column counts 1 to 20 from top to bottom, so GP4 and GP5 are pins 6 and 7. The right column counts 21 to 40 from bottom to top, so 3V3(OUT) is pin 36 and GND is pin 38.
+Check the underside of the Pico for the pin labels. With the Pico's USB connector oriented up and chip side up, the left column counts 1 to 20 from top to bottom and the right column counts 21 to 40 from bottom to top. Thus, GP4 and GP5 are pins 6 and 7 (unforunate numbers - I'm sorry I didn't intend this) and 3V3(OUT) is pin 36 and GND is pin 38, respectively.
 
-Set the mode switches on the PN532 module for I2C. On most modules that means switch 1 ON and switch 2 OFF. If the board prints the settings, follow what it says for I2C.
+Enable I2C mode on PN532, which for the little red one I have is 1 ON and switch 2 OFF. Your module may differ, so, unforunately, you might have to actually read the board.
 
-## Installing CircuitPython
+## Installation
+
+### Installing CircuitPython
 
 1. Download the CircuitPython `.uf2` for the Pico 2 W from https://circuitpython.org/board/raspberry_pi_pico2_w/.
-2. Hold BOOTSEL and plug the Pico in. A drive named RP2350 appears.
-3. Copy the `.uf2` onto that drive. The drive comes back as CIRCUITPY.
+2. Hold BOOTSEL and plug the Pico in. A drive named RP2350 should appear.
+3. Copy the `.uf2` onto that drive. The drive should eventually remount as CIRCUITPY.
 
-## Copying the program
+### Copying the program
 
 Copy `code.py`, `phone_nfc.py`, `protocol.py`, and the `lib` folder to the root of CIRCUITPY. The `lib` folder contains the Adafruit HID, PN532, and BusDevice libraries.
 
-## Running
+## Usage
 
-Focus a text field on the computer, then tap the Android phone on the reader. The Pico types the message using a US keyboard layout. Remove the phone before sending another message.
+1. Load a message onto the Android app
+2. Focus a text field on your target computer in which the Pico is plugged
+3. Tap your phone onto the plugged Pico's NFC reader
+4. Watch it type!
 
-The Android app's successful `READ_MESSAGE` reply contains a version byte (`00`), an instruction byte (`00` for text), the UTF-8 text, and the APDU status `90 00`. For example, `00 00 68 69 90 00` types `hi`. The text limit is 248 bytes with the current reader setting. Instructions `01` and `02` are reserved for unlock and lock and currently only print a diagnostic.
+The text limit is 248 bytes. The Pico types the message using a US keyboard layout. To send another message, you must first remove the phone from the reader.
+
