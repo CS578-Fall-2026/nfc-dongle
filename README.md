@@ -57,4 +57,6 @@ To view the console log for the Pico, you can install the Python command line to
 3. Tap your phone onto the plugged Pico's NFC reader
 4. Watch it type!
 
-The text limit is 63,742 UTF-8 bytes in plain mode, or 63,686 bytes in encrypted mode. The Pico types the message using a US keyboard layout. To send another message, you must first remove the phone from the reader.
+The Pico types the message using a US keyboard layout. To send another message, you must first remove the phone from the reader.
+
+Due to our proprietary protocol's chunking limitations, the text limit is 63,742 UTF-8 bytes in plain mode, or 63,686 bytes in encrypted mode. Assuming ASCII characters, in word count, this is roughly 10,000 to 12,000 words. If your password is literally a novella, you may want to send your password in multiple discrete messages.
