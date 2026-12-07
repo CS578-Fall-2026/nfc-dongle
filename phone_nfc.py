@@ -52,6 +52,8 @@ class NoPhoneRequest(ValueError):
 class PhoneReadFailed(ValueError):
     """Triggered when the phone fails to respond to the read request."""
 
+class PhoneExchangeError(ValueError):
+    """Triggered by the PN532 getting cooked, but is possibly recoverable."""
 
 # smart card protocol for responding to the nfc app
 def _send_apdu(pn532, command, operation):
@@ -71,9 +73,18 @@ def _send_apdu(pn532, command, operation):
     if not response:
         raise PhoneTimeout("%s: no response from the PN532" % operation)
 
+    # pn532 response time out
     if response[0] == 0x01:
         raise PhoneTimeout("%s: pn532 timed out before any phone response (0x01)" % operation)
 
+    # pn532 rf protocol error, parity error, bit collision
+    if response[0] in (0x03, 0x06, 0x0B):
+        raise PhoneExchangeError(
+            "%s: pn532 exchange failed (0x%02X)" % (operation, response[0])
+        )
+
+    # some other pn532 error that we don't
+    # want to handle because it's probably bad
     if response[0] != 0x00:
         raise ValueError("%s: pn532 exchange failed (0x%02X)" % (operation, response[0]))
 
@@ -137,7 +148,7 @@ def _attempt_read_message(pn532, chunk_index):
             # return the remaining chunks and the payload
             return payload[0], payload[1:]
 
-        except PhoneTimeout:
+        except (PhoneTimeout, PhoneExchangeError):
             # raise error on too many attempts
             if attempt == ATTEMPTS - 1:
                 raise PhoneReadFailed("Failed to read message after %d attempts" % ATTEMPTS)
