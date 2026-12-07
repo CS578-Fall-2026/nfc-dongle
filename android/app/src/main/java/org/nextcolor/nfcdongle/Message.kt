@@ -1,7 +1,5 @@
 package org.nextcolor.nfcdongle
 
-import java.nio.charset.StandardCharsets
-
 /**
  * builds UTF-8 text for the dongle
  * includes some functionality like \n to newline byte with double backslash escapes
@@ -20,7 +18,7 @@ object Message {
     }
 
     fun toUtf8Payload(text: String): ByteArray =
-        text.toByteArray(StandardCharsets.UTF_8)
+        text.toByteArray(Charsets.UTF_8)
 
     fun decodeEscapes(raw: String): String {
         val out = StringBuilder(raw.length)
@@ -36,6 +34,7 @@ object Message {
                     out.append('\n')
                     i += 2
                 }
+
                 '\\' -> {
                     if (i + 2 < raw.length && raw[i + 2] == 'n') {
                         out.append('\\')
@@ -46,6 +45,7 @@ object Message {
                         i += 2
                     }
                 }
+
                 else -> {
                     out.append(raw[i])
                     i++

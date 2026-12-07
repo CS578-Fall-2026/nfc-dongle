@@ -1,52 +1,61 @@
-<?xml version="1.0" encoding="utf-8"?>
-<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+<?xml version="1.0" encoding="utf-8" ?>
+<ScrollView
+    xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:fillViewport="true">
+    android:fillViewport="true"
+>
 
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:orientation="vertical"
-        android:padding="16dp">
+        android:padding="16dp"
+    >
 
         <TextView
             android:id="@+id/statusText"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:paddingBottom="12dp"
-            android:text="@string/status_idle" />
+            android:text="@string/status_idle"
+        />
 
         <TextView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:text="@string/protocol_label" />
+            android:text="@string/protocol_label"
+        />
 
         <RadioGroup
             android:id="@+id/protocol"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:checkedButton="@+id/secureProtocol"
-            android:orientation="horizontal">
+            android:orientation="horizontal"
+        >
 
             <RadioButton
                 android:id="@+id/secureProtocol"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="@string/protocol_secure" />
+                android:text="@string/protocol_secure"
+            />
 
             <RadioButton
                 android:id="@+id/plainProtocol"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="@string/protocol_plain" />
+                android:text="@string/protocol_plain"
+            />
         </RadioGroup>
 
         <LinearLayout
             android:id="@+id/keyFields"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:orientation="vertical">
+            android:orientation="vertical"
+        >
 
             <EditText
                 android:id="@+id/encryptionKey"
@@ -56,7 +65,8 @@
                 android:importantForAutofill="no"
                 android:inputType="textPassword"
                 android:saveEnabled="false"
-                android:singleLine="true" />
+                android:singleLine="true"
+            />
 
             <EditText
                 android:id="@+id/authenticationKey"
@@ -66,52 +76,60 @@
                 android:importantForAutofill="no"
                 android:inputType="textPassword"
                 android:saveEnabled="false"
-                android:singleLine="true" />
+                android:singleLine="true"
+            />
 
             <CheckBox
                 android:id="@+id/showKeys"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:saveEnabled="false"
-                android:text="@string/show_keys" />
+                android:text="@string/show_keys"
+            />
         </LinearLayout>
 
         <TextView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:text="@string/instruction_label" />
+            android:text="@string/instruction_label"
+        />
 
         <RadioGroup
             android:id="@+id/instruction"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:checkedButton="@+id/typeMessage"
-            android:orientation="horizontal">
+            android:orientation="horizontal"
+        >
 
             <RadioButton
                 android:id="@+id/typeMessage"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="@string/type_message" />
+                android:text="@string/type_message"
+            />
 
             <RadioButton
                 android:id="@+id/unlock"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="@string/unlock" />
+                android:text="@string/unlock"
+            />
 
             <RadioButton
                 android:id="@+id/lock"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="@string/lock" />
+                android:text="@string/lock"
+            />
         </RadioGroup>
 
         <LinearLayout
             android:id="@+id/messageFields"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:orientation="vertical">
+            android:orientation="vertical"
+        >
 
             <EditText
                 android:id="@+id/messageField"
@@ -121,7 +139,8 @@
                 android:hint="@string/message_hint"
                 android:inputType="textMultiLine|textCapSentences"
                 android:minLines="5"
-                android:importantForAutofill="no" />
+                android:importantForAutofill="no"
+            />
 
             <TextView
                 android:layout_width="match_parent"
@@ -129,27 +148,31 @@
                 android:paddingTop="8dp"
                 android:paddingBottom="8dp"
                 android:text="@string/escape_help"
-                android:textSize="12sp" />
+                android:textSize="12sp"
+            />
 
             <CheckBox
                 android:id="@+id/autoSubmit"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:text="@string/autosubmit" />
+                android:text="@string/autosubmit"
+            />
         </LinearLayout>
 
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:orientation="horizontal"
-            android:paddingTop="8dp">
+            android:paddingTop="8dp"
+        >
 
             <Button
                 android:id="@+id/readyButton"
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
                 android:layout_weight="1"
-                android:text="@string/ready" />
+                android:text="@string/ready"
+            />
 
             <Button
                 android:id="@+id/cancelButton"
@@ -157,7 +180,8 @@
                 android:layout_height="wrap_content"
                 android:layout_marginStart="8dp"
                 android:layout_weight="1"
-                android:text="@string/cancel" />
+                android:text="@string/cancel"
+            />
         </LinearLayout>
     </LinearLayout>
 </ScrollView>

@@ -7,4 +7,3 @@ DEVICE_MAC = None  # Colon-separated BLE address
 # Supply the 16-byte key for the authentication mode your module uses.
 DEALER_KEY = None
 CUSTOMER_KEY = None
-

@@ -1,5 +1,4 @@
 {
-    "extraPaths": [
-        "lib"
-    ]
+  "extraPaths": ["lib"],
+  "typeCheckingMode": "basic",
 }

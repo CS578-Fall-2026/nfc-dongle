@@ -1,14 +1,15 @@
 """
 So-called "secure" protocol version 0x01 via AES-CTR + HMAC + replay protection.
 """
-import aesio
+
 import hmac
+
+import aesio
 
 from protocol_const import (
     INSTRUCTION_LOCK,
     INSTRUCTION_MESSAGE,
     INSTRUCTION_UNLOCK,
-    PROTOCOL_VERSION_V1
 )
 
 # demo keys for testing, very secure keys, very secure storage
@@ -17,9 +18,12 @@ AUTHENTICATION_KEY = b"i_stole_elaina's_brooch_whoopses"
 
 IV_LENGTH = 16
 COUNTER_LENGTH = 8
-MAC_LENGTH = 32 # technically we don't truncate it since it's already 32 but for future use
+MAC_LENGTH = (
+    32  # technically we don't truncate it since it's already 32 but for future use
+)
 
-_last_accepted_counter = -1 # for replay protection
+_last_accepted_counter = -1  # for replay protection
+
 
 # techincally i think this could also do encrypt since
 # CTR is reversible but the Pico doesn't need to encrypt
@@ -33,6 +37,7 @@ def _decrypt(ciphertext, iv):
     cipher.decrypt_into(ciphertext, plaintext)
 
     return bytes(plaintext)
+
 
 def _compute_mac(data):
     """
@@ -59,15 +64,17 @@ def decode_request(payload):
     if not hmac.compare_digest(received_mac, expected_mac):
         raise ValueError("Authentication failed")
 
-    iv = payload[1:IV_LENGTH + 1] # 16 bytes long
-    ciphertext = payload[IV_LENGTH + 1:-MAC_LENGTH]
+    iv = payload[1 : IV_LENGTH + 1]  # 16 bytes long
+    ciphertext = payload[IV_LENGTH + 1 : -MAC_LENGTH]
 
     plaintext = _decrypt(ciphertext, iv)
 
     # android's ByteBuffer uses big endian by default so might as well too
-    counter = int.from_bytes(plaintext[:COUNTER_LENGTH], "big") # first 8 bytes are the counter
-    instruction = plaintext[COUNTER_LENGTH] # 9th byte is the instruction
-    message = plaintext[COUNTER_LENGTH + 1:] # rest is the message
+    counter = int.from_bytes(
+        plaintext[:COUNTER_LENGTH], "big"
+    )  # first 8 bytes are the counter
+    instruction = plaintext[COUNTER_LENGTH]  # 9th byte is the instruction
+    message = plaintext[COUNTER_LENGTH + 1 :]  # rest is the message
 
     if counter <= _last_accepted_counter:
         raise ValueError("Replay detected")

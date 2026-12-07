@@ -1,13 +1,15 @@
-<?xml version="1.0" encoding="utf-8"?>
+<?xml version="1.0" encoding="utf-8" ?>
 <resources>
     <string name="app_name">NFC Dongle</string>
-    <string name="hce_description">Types text on a USB keyboard dongle</string>
-    <string name="message_hint">Message to type on the computer</string>
-    <string name="autosubmit">Auto-submit (append Enter)</string>
+    <string
+        name="hce_description"
+    >Send text and commands to a magic USB NFC Dongle</string>
+    <string name="message_hint">Message to type</string>
+    <string name="autosubmit">Auto-submit (appends newline)</string>
     <string name="ready">Send</string>
     <string name="cancel">Cancel</string>
     <string name="status_idle">Status: Ready</string>
-    <string name="status_armed">Hold this phone on the dongle reader.</string>
+    <string name="status_armed">Hold phone over NFC Dongle.</string>
     <string name="status_tapped">Request sent.</string>
     <string name="protocol_label">Protocol</string>
     <string name="protocol_secure">Secure (v1)</string>
@@ -20,9 +22,15 @@
     <string name="authentication_key">Authentication key</string>
     <string name="show_keys">Show keys</string>
     <string name="error_key">Enter a key that is 32 bytes long.</string>
-    <string name="error_nfc">Turn on NFC to send a request.</string>
-    <string name="error_secure_request">Could not prepare the secure request.</string>
+    <string name="error_nfc">Enable NFC to send a command.</string>
+    <string
+        name="error_secure_request"
+    >Failed to prepare the secure request.</string>
     <string name="error_empty">Message is empty.</string>
-    <string name="error_too_long">Message is longer than %1$d UTF-8 bytes.</string>
-    <string name="escape_help">\n in the field is a real newline. Type \\n for a literal backslash-n.</string>
+    <string
+        name="error_too_long"
+    >Message is longer than %1$d UTF-8 bytes.</string>
+    <string
+        name="escape_help"
+    >Specify newlines with \\n. Escape with another backslash (\\\\n).</string>
 </resources>

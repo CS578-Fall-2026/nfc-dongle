@@ -64,11 +64,11 @@ class MainActivity : Activity() {
 
     override fun onResume() {
         super.onResume()
-        PayloadStore.hostVisible = true
+        PayloadStore.isAppInForeground = true
     }
 
     override fun onPause() {
-        PayloadStore.hostVisible = false
+        PayloadStore.isAppInForeground = false
         super.onPause()
     }
 

@@ -1,6 +1,7 @@
 """
 Handrolled protocol for communicating with our Android NFC application.
 """
+
 from protocol_const import (
     INSTRUCTION_LOCK,
     INSTRUCTION_MESSAGE,
@@ -9,7 +10,6 @@ from protocol_const import (
     PROTOCOL_VERSION,
     PROTOCOL_VERSION_V1,
 )
-
 from protocol_v1 import decode_request as decode_request_v1
 
 

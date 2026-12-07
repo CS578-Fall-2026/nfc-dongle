@@ -4,7 +4,6 @@ import time
 
 import _bleio
 
-
 DOOR_UUID = _bleio.UUID("49535343-1e4d-4bd9-ba61-23c647249616")
 
 LOCK = 11
@@ -34,7 +33,7 @@ def advertised_name(data):
         name_type = data[offset + 1]
         if name_type in (8, 9):
             try:
-                name = data[offset + 2:end].decode()
+                name = data[offset + 2 : end].decode()
             except UnicodeError:
                 pass
             else:
@@ -55,7 +54,9 @@ def build_auth_response(challenge, serial, mode, key):
     if len(challenge) < 8:
         raise ValueError("short authentication challenge")
     if mode == CUSTOMER_MODE and not serial:
-        raise ValueError("customer authentication needs DEVICE_NAME or an advertised name")
+        raise ValueError(
+            "customer authentication needs DEVICE_NAME or an advertised name"
+        )
     if key is None or len(key) < 16:
         raise ValueError("configure the required 16-byte authentication key")
 
@@ -69,11 +70,10 @@ def build_auth_response(challenge, serial, mode, key):
     result = bytearray(32)
     for index, value in enumerate(seeds):
         for byte in challenge:
-            value = (value * 33 + byte) & 0xffffffff
+            value = (value * 33 + byte) & 0xFFFFFFFF
         result[2 * index] = value & 255
         result[2 * index + 1] = (value >> 8) & 255
     return bytes(result)
-
 
 
 class Controller:
@@ -83,7 +83,9 @@ class Controller:
         self.config = config
         self.adapter = _bleio.adapter
         if self.adapter is None:
-            raise RuntimeError("This CircuitPython build needs onboard Pico 2 W BLE support")
+            raise RuntimeError(
+                "This CircuitPython build needs onboard Pico 2 W BLE support"
+            )
 
         self.device_name = config.DEVICE_NAME
         self.device_mac = config.DEVICE_MAC
@@ -115,7 +117,9 @@ class Controller:
             for entry in self.adapter.start_scan(timeout=3, active=True):
                 address = entry.address
                 if self.device_mac:
-                    mac = ":".join("%02X" % byte for byte in reversed(address.address_bytes))
+                    mac = ":".join(
+                        "%02X" % byte for byte in reversed(address.address_bytes)
+                    )
                     if mac != self.device_mac:
                         continue
 
@@ -127,7 +131,9 @@ class Controller:
                     connectable.add(address)
 
                 name = names.get(address)
-                if address not in connectable or (self.device_name and name != self.device_name):
+                if address not in connectable or (
+                    self.device_name and name != self.device_name
+                ):
                     continue
 
                 target = address
@@ -171,7 +177,7 @@ class Controller:
 
     def _take_response(self):
         start = 0
-        while start < len(self.buffer) and self.buffer[start] != 0xaa:
+        while start < len(self.buffer) and self.buffer[start] != 0xAA:
             start += 1
         if start:
             self.buffer = self.buffer[start:]
@@ -208,8 +214,14 @@ class Controller:
         raise OSError("response timed out")
 
     def _answer_challenge(self, challenge):
-        key = self.config.CUSTOMER_KEY if self.mode == CUSTOMER_MODE else self.config.DEALER_KEY
-        self._send(AUTH_RESPONSE, build_auth_response(challenge, self.serial, self.mode, key))
+        key = (
+            self.config.CUSTOMER_KEY
+            if self.mode == CUSTOMER_MODE
+            else self.config.DEALER_KEY
+        )
+        self._send(
+            AUTH_RESPONSE, build_auth_response(challenge, self.serial, self.mode, key)
+        )
 
     def _exchange(self, command):
         self._send(command)
@@ -226,10 +238,14 @@ class Controller:
             if response == AUTH_CHALLENGE:
                 if stage == WAITING_FOR_AUTH:
                     if data != challenge:
-                        raise OSError("authentication challenge changed while response was pending; retry")
+                        raise OSError(
+                            "authentication challenge changed while response was pending; retry"
+                        )
                     continue
                 if stage == AUTH_COMPLETE:
-                    raise OSError("module requested authentication again after success; retry")
+                    raise OSError(
+                        "module requested authentication again after success; retry"
+                    )
 
                 challenge = data
                 if stage == WAITING_FOR_MODE:
