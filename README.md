@@ -57,4 +57,4 @@ To view the console log for the Pico, you can install the Python command line to
 3. Tap your phone onto the plugged Pico's NFC reader
 4. Watch it type!
 
-The text limit is 248 bytes. The Pico types the message using a US keyboard layout. To send another message, you must first remove the phone from the reader.
+The text limit is 63,742 UTF-8 bytes in plain mode, or 63,686 bytes in encrypted mode. The Pico types the message using a US keyboard layout. To send another message, you must first remove the phone from the reader.
